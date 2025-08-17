@@ -1,0 +1,1536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LearnHub - Professional LMS</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --secondary: #3f37c9;
+            --accent: #4895ef;
+            --success: #4cc9f0;
+            --warning: #f72585;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --gray: #6c757d;
+            --light-gray: #e9ecef;
+            --border-radius: 12px;
+            --box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f5f7fb;
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Disable text selection */
+        body {
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 1rem 2rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .logo i {
+            color: var(--success);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.1rem;
+            transition: var(--transition);
+            padding: 0.5rem 1rem;
+            border-radius: 30px;
+        }
+
+        nav a:hover, nav a.active {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .user-actions {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .search-bar {
+            display: flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 30px;
+            padding: 0.5rem 1rem;
+        }
+
+        .search-bar input {
+            background: transparent;
+            border: none;
+            color: white;
+            padding: 0.5rem;
+            width: 200px;
+            outline: none;
+        }
+
+        .search-bar input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .notification {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: var(--warning);
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            font-size: 0.7rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            cursor: pointer;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            color: white;
+        }
+
+        /* Login Modal */
+        .login-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .login-container {
+            background: white;
+            border-radius: var(--border-radius);
+            width: 400px;
+            max-width: 90%;
+            box-shadow: var(--box-shadow);
+            overflow: hidden;
+        }
+
+        .login-header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .login-header h2 {
+            font-size: 1.8rem;
+        }
+
+        .login-body {
+            padding: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 1px solid var(--light-gray);
+            border-radius: var(--border-radius);
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+        }
+
+        .role-selector {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .role-option {
+            padding: 0.8rem;
+            border: 2px solid var(--light-gray);
+            border-radius: var(--border-radius);
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .role-option:hover, .role-option.selected {
+            border-color: var(--primary);
+            background: rgba(67, 97, 238, 0.1);
+        }
+
+        .role-option i {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 1.5rem;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            text-align: center;
+            font-family: 'Poppins', sans-serif;
+            width: 100%;
+        }
+
+        .btn:hover {
+            background: var(--secondary);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .demo-login {
+            text-align: center;
+            margin-top: 1rem;
+            color: var(--gray);
+        }
+
+        /* Role Badges */
+        .role-badge {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            margin-left: 0.5rem;
+        }
+
+        .student-badge { background: rgba(76, 201, 240, 0.2); color: var(--success); }
+        .teacher-badge { background: rgba(247, 37, 133, 0.2); color: var(--warning); }
+        .hod-badge { background: rgba(67, 97, 238, 0.2); color: var(--primary); }
+        .admin-badge { background: rgba(106, 76, 240, 0.2); color: #6a4cf0; }
+
+        /* Main Content */
+        .container {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 2rem;
+        }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 1.5rem;
+            transition: var(--transition);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+        }
+
+        .welcome-card {
+            grid-column: 1 / -1;
+            background: linear-gradient(120deg, #3a7bd5, #00d2ff);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .welcome-text h1 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .welcome-text p {
+            opacity: 0.9;
+            max-width: 600px;
+        }
+
+        .stats-card {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .stats-card .icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .stats-card:nth-child(2) .icon { background: rgba(76, 201, 240, 0.2); color: var(--success); }
+        .stats-card:nth-child(3) .icon { background: rgba(247, 37, 133, 0.2); color: var(--warning); }
+        .stats-card:nth-child(4) .icon { background: rgba(67, 97, 238, 0.2); color: var(--primary); }
+
+        .stats-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .stats-card p {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* Courses Section */
+        .section-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-title h2 {
+            font-size: 1.5rem;
+            color: var(--dark);
+        }
+
+        .view-all {
+            color: var(--primary);
+            font-weight: 500;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .course-card {
+            background: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+        }
+
+        .course-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+        }
+
+        .course-image {
+            height: 160px;
+            background: linear-gradient(45deg, #3a7bd5, #00d2ff);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+            position: relative;
+        }
+
+        .course-image .play-btn {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 50px;
+            height: 50px;
+            background: rgba(0,0,0,0.6);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .course-card:hover .play-btn {
+            opacity: 1;
+        }
+
+        .course-content {
+            padding: 1.5rem;
+        }
+
+        .course-category {
+            display: inline-block;
+            background: rgba(67, 97, 238, 0.1);
+            color: var(--primary);
+            padding: 0.3rem 0.8rem;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            margin-bottom: 0.8rem;
+        }
+
+        .course-title {
+            font-size: 1.2rem;
+            margin-bottom: 0.8rem;
+            color: var(--dark);
+        }
+
+        .course-info {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            color: var(--gray);
+            margin-bottom: 1.2rem;
+        }
+
+        .progress-container {
+            margin-bottom: 1.2rem;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: var(--light-gray);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress {
+            height: 100%;
+            background: var(--primary);
+            border-radius: 4px;
+            width: 65%;
+        }
+
+        .progress-text {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            margin-top: 0.5rem;
+            color: var(--gray);
+        }
+
+        /* Sidebar */
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .upcoming-classes {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            box-shadow: var(--box-shadow);
+        }
+
+        .class-item {
+            display: flex;
+            gap: 1rem;
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .class-item:last-child {
+            border-bottom: none;
+        }
+
+        .class-time {
+            min-width: 60px;
+            height: 60px;
+            background: rgba(67, 97, 238, 0.1);
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .class-time .day {
+            font-size: 0.9rem;
+        }
+
+        .class-time .time {
+            font-size: 1.1rem;
+        }
+
+        .class-info h4 {
+            margin-bottom: 0.3rem;
+            font-size: 1.1rem;
+        }
+
+        .class-info p {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .badges {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            box-shadow: var(--box-shadow);
+        }
+
+        .badges-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .badge {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #ff9a9e, #fad0c4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: white;
+            position: relative;
+        }
+
+        .badge:nth-child(2) {
+            background: linear-gradient(45deg, #a1c4fd, #c2e9fb);
+        }
+
+        .badge:nth-child(3) {
+            background: linear-gradient(45deg, #ffecd2, #fcb69f);
+        }
+
+        .badge i {
+            position: absolute;
+            bottom: -5px;
+            right: -5px;
+            background: var(--warning);
+            color: white;
+            border-radius: 50%;
+            width: 22px;
+            height: 22px;
+            font-size: 0.7rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid white;
+        }
+
+        .leaderboard {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            box-shadow: var(--box-shadow);
+        }
+
+        .leaderboard-list {
+            margin-top: 1rem;
+        }
+
+        .leaderboard-item {
+            display: flex;
+            align-items: center;
+            padding: 0.8rem 0;
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .leaderboard-item:last-child {
+            border-bottom: none;
+        }
+
+        .rank {
+            width: 30px;
+            height: 30px;
+            background: var(--light-gray);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            margin-right: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .leaderboard-item:nth-child(1) .rank {
+            background: #ffd700;
+            color: white;
+        }
+
+        .leaderboard-item:nth-child(2) .rank {
+            background: #c0c0c0;
+            color: white;
+        }
+
+        .leaderboard-item:nth-child(3) .rank {
+            background: #cd7f32;
+            color: white;
+        }
+
+        .leaderboard-avatar {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-right: 1rem;
+        }
+
+        .leaderboard-info {
+            flex: 1;
+        }
+
+        .leaderboard-info h4 {
+            font-size: 0.95rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .leaderboard-points {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            font-size: 0.85rem;
+            color: var(--gray);
+        }
+
+        .leaderboard-points i {
+            color: var(--warning);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 3rem 2rem 2rem;
+            margin-top: 3rem;
+        }
+
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .footer-logo i {
+            color: var(--success);
+        }
+
+        .footer-about p {
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 1.5rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .footer-links h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .footer-links h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--primary);
+            border-radius: 2px;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .footer-links a:hover {
+            color: white;
+            transform: translateX(5px);
+        }
+
+        .footer-links a i {
+            color: var(--primary);
+            font-size: 0.8rem;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.9rem;
+        }
+
+        /* Video Modal */
+        .video-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 3000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .video-container {
+            width: 80%;
+            max-width: 900px;
+            position: relative;
+        }
+
+        .video-container iframe {
+            width: 100%;
+            height: 500px;
+            border-radius: var(--border-radius);
+        }
+
+        .close-video {
+            position: absolute;
+            top: -40px;
+            right: 0;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar {
+                grid-row: 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            nav ul {
+                gap: 1rem;
+            }
+            
+            .user-actions {
+                width: 100%;
+                justify-content: space-between;
+            }
+            
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+            
+            .courses-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .video-container iframe {
+                height: 300px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .welcome-card {
+                flex-direction: column;
+                text-align: center;
+                gap: 1.5rem;
+            }
+            
+            .user-actions {
+                flex-wrap: wrap;
+            }
+            
+            .search-bar {
+                order: 3;
+                width: 100%;
+                margin-top: 1rem;
+            }
+            
+            .search-bar input {
+                width: 100%;
+            }
+            
+            .role-selector {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Modal -->
+    <div class="login-modal" id="loginModal">
+        <div class="login-container">
+            <div class="login-header">
+                <h2>LearnHub Login</h2>
+                <p>Access your learning dashboard</p>
+            </div>
+            <div class="login-body">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" placeholder="Enter your username">
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="Enter your password">
+                </div>
+                <div class="form-group">
+                    <label>Select Role</label>
+                    <div class="role-selector">
+                        <div class="role-option" data-role="student">
+                            <i class="fas fa-user-graduate"></i>
+                            <div>Student</div>
+                        </div>
+                        <div class="role-option" data-role="teacher">
+                            <i class="fas fa-chalkboard-teacher"></i>
+                            <div>Teacher</div>
+                        </div>
+                        <div class="role-option" data-role="hod">
+                            <i class="fas fa-user-tie"></i>
+                            <div>HOD</div>
+                        </div>
+                        <div class="role-option" data-role="admin">
+                            <i class="fas fa-user-cog"></i>
+                            <div>Admin</div>
+                        </div>
+                    </div>
+                </div>
+                <button class="btn" id="loginBtn">Login</button>
+                <div class="demo-login">
+                    <button class="btn btn-outline" id="demoLoginBtn">Load Demo Credentials</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Video Modal -->
+    <div class="video-modal" id="videoModal">
+        <div class="video-container">
+            <span class="close-video" id="closeVideo">&times;</span>
+            <iframe id="videoFrame" src="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+    </div>
+
+    <!-- Header Section -->
+    <header id="header" style="display: none;">
+        <div class="header-container">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>LearnHub</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#" class="active">Dashboard</a></li>
+                    <li><a href="#">Courses</a></li>
+                    <li><a href="#">Calendar</a></li>
+                    <li><a href="#">Resources</a></li>
+                    <li><a href="#">Community</a></li>
+                </ul>
+            </nav>
+            <div class="user-actions">
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search courses...">
+                </div>
+                <div class="notification">
+                    <i class="far fa-bell"></i>
+                    <span class="notification-badge">3</span>
+                </div>
+                <div class="user-profile" id="userProfile">
+                    <div class="user-avatar">JS</div>
+                    <div>
+                        <div>John Smith <span class="role-badge student-badge" id="roleBadge">Student</span></div>
+                        <div style="font-size: 0.8rem; opacity: 0.8;">Computer Science</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container" id="mainContent" style="display: none;">
+        <main>
+            <div class="dashboard">
+                <div class="card welcome-card">
+                    <div class="welcome-text">
+                        <h1>Welcome to Full Stack Development Bootcamp</h1>
+                        <p>Master front-end, back-end, databases, and DevOps to become a complete developer. Track your progress and unlock achievements!</p>
+                    </div>
+                    <div>
+                        <i class="fas fa-laptop-code" style="font-size: 4rem; opacity: 0.8;"></i>
+                    </div>
+                </div>
+                
+                <div class="card stats-card">
+                    <div class="icon">
+                        <i class="fas fa-book-open"></i>
+                    </div>
+                    <h3>12</h3>
+                    <p>Courses Enrolled</p>
+                </div>
+                
+                <div class="card stats-card">
+                    <div class="icon">
+                        <i class="fas fa-tasks"></i>
+                    </div>
+                    <h3>48%</h3>
+                    <p>Course Completion</p>
+                </div>
+                
+                <div class="card stats-card">
+                    <div class="icon">
+                        <i class="fas fa-medal"></i>
+                    </div>
+                    <h3>850</h3>
+                    <p>Learning Points</p>
+                </div>
+            </div>
+
+            <div class="section-title">
+                <h2>My Courses</h2>
+                <a href="#" class="view-all">View All <i class="fas fa-arrow-right"></i></a>
+            </div>
+            
+            <div class="courses-grid">
+                <div class="course-card">
+                    <div class="course-image">
+                        <i class="fab fa-react"></i>
+                        <div class="play-btn" data-video="https://www.youtube.com/embed/SqcY0GlETPk">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                    <div class="course-content">
+                        <span class="course-category">Frontend</span>
+                        <h3 class="course-title">React & Redux Mastery</h3>
+                        <div class="course-info">
+                            <span><i class="far fa-clock"></i> 12 weeks</span>
+                            <span><i class="fas fa-film"></i> 24 lessons</span>
+                        </div>
+                        <div class="progress-container">
+                            <div class="progress-bar">
+                                <div class="progress" style="width: 45%;"></div>
+                            </div>
+                            <div class="progress-text">
+                                <span>Progress</span>
+                                <span>45%</span>
+                            </div>
+                        </div>
+                        <a href="#" class="btn">Continue Learning</a>
+                    </div>
+                </div>
+                
+                <div class="course-card">
+                    <div class="course-image">
+                        <i class="fas fa-server"></i>
+                        <div class="play-btn" data-video="https://www.youtube.com/embed/5BtC2NIr1CQ">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                    <div class="course-content">
+                        <span class="course-category">Backend</span>
+                        <h3 class="course-title">Spring Boot & REST APIs</h3>
+                        <div class="course-info">
+                            <span><i class="far fa-clock"></i> 10 weeks</span>
+                            <span><i class="fas fa-film"></i> 18 lessons</span>
+                        </div>
+                        <div class="progress-container">
+                            <div class="progress-bar">
+                                <div class="progress" style="width: 30%;"></div>
+                            </div>
+                            <div class="progress-text">
+                                <span>Progress</span>
+                                <span>30%</span>
+                            </div>
+                        </div>
+                        <a href="#" class="btn">Continue Learning</a>
+                    </div>
+                </div>
+                
+                <div class="course-card">
+                    <div class="course-image">
+                        <i class="fas fa-database"></i>
+                        <div class="play-btn" data-video="https://www.youtube.com/embed/c2M-rlkkT5o">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                    <div class="course-content">
+                        <span class="course-category">Database</span>
+                        <h3 class="course-title">MongoDB & NoSQL</h3>
+                        <div class="course-info">
+                            <span><i class="far fa-clock"></i> 8 weeks</span>
+                            <span><i class="fas fa-film"></i> 16 lessons</span>
+                        </div>
+                        <div class="progress-container">
+                            <div class="progress-bar">
+                                <div class="progress" style="width: 65%;"></div>
+                            </div>
+                            <div class="progress-text">
+                                <span>Progress</span>
+                                <span>65%</span>
+                            </div>
+                        </div>
+                        <a href="#" class="btn">Continue Learning</a>
+                    </div>
+                </div>
+                
+                <div class="course-card">
+                    <div class="course-image">
+                        <i class="fas fa-cloud"></i>
+                        <div class="play-btn" data-video="https://www.youtube.com/embed/M988_fsOSWo">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                    <div class="course-content">
+                        <span class="course-category">DevOps</span>
+                        <h3 class="course-title">Cloud Deployment & CI/CD</h3>
+                        <div class="course-info">
+                            <span><i class="far fa-clock"></i> 6 weeks</span>
+                            <span><i class="fas fa-film"></i> 12 lessons</span>
+                        </div>
+                        <div class="progress-container">
+                            <div class="progress-bar">
+                                <div class="progress" style="width: 20%;"></div>
+                            </div>
+                            <div class="progress-text">
+                                <span>Progress</span>
+                                <span>20%</span>
+                            </div>
+                        </div>
+                        <a href="#" class="btn">Start Learning</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section-title">
+                <h2>Upcoming Assignments</h2>
+                <a href="#" class="view-all">View Calendar <i class="fas fa-calendar-alt"></i></a>
+            </div>
+            
+            <div class="card">
+                <div class="assignment-item">
+                    <div style="display: flex; align-items: center; justify-content: space-between; padding: 1rem 0; border-bottom: 1px solid var(--light-gray);">
+                        <div>
+                            <h3>REST API Implementation</h3>
+                            <p style="color: var(--gray); margin-top: 0.5rem;">Due: Tomorrow, 11:59 PM</p>
+                        </div>
+                        <a href="#" class="btn">Submit Assignment</a>
+                    </div>
+                </div>
+                <div class="assignment-item">
+                    <div style="display: flex; align-items: center; justify-content: space-between; padding: 1rem 0;">
+                        <div>
+                            <h3>React Component Design</h3>
+                            <p style="color: var(--gray); margin-top: 0.5rem;">Due: 3 days</p>
+                        </div>
+                        <a href="#" class="btn btn-outline">View Details</a>
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="upcoming-classes">
+                <h2>Upcoming Classes</h2>
+                <div class="class-item">
+                    <div class="class-time">
+                        <div class="day">TUE</div>
+                        <div class="time">10:00</div>
+                    </div>
+                    <div class="class-info">
+                        <h4>Advanced React Patterns</h4>
+                        <p>Prof. Sarah Johnson</p>
+                    </div>
+                </div>
+                <div class="class-item">
+                    <div class="class-time">
+                        <div class="day">WED</div>
+                        <div class="time">14:30</div>
+                    </div>
+                    <div class="class-info">
+                        <h4>Spring Security</h4>
+                        <p>Prof. Michael Chen</p>
+                    </div>
+                </div>
+                <div class="class-item">
+                    <div class="class-time">
+                        <div class="day">FRI</div>
+                        <div class="time">09:00</div>
+                    </div>
+                    <div class="class-info">
+                        <h4>MongoDB Aggregation</h4>
+                        <p>Prof. Emily Rodriguez</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="badges">
+                <h2>My Achievements</h2>
+                <div class="badges-container">
+                    <div class="badge">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <div class="badge">
+                        <i class="fas fa-rocket"></i>
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <div class="badge">
+                        <i class="fas fa-database"></i>
+                    </div>
+                </div>
+                <p style="margin-top: 1rem; color: var(--gray); font-size: 0.9rem;">Complete courses to unlock more achievements and badges!</p>
+            </div>
+            
+            <div class="leaderboard">
+                <h2>Class Leaderboard</h2>
+                <div class="leaderboard-list">
+                    <div class="leaderboard-item">
+                        <div class="rank">1</div>
+                        <div class="leaderboard-avatar">JS</div>
+                        <div class="leaderboard-info">
+                            <h4>John Smith</h4>
+                            <div class="leaderboard-points">
+                                <i class="fas fa-star"></i>
+                                <span>850 points</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="leaderboard-item">
+                        <div class="rank">2</div>
+                        <div class="leaderboard-avatar">EP</div>
+                        <div class="leaderboard-info">
+                            <h4>Emma Parker</h4>
+                            <div class="leaderboard-points">
+                                <i class="fas fa-star"></i>
+                                <span>720 points</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="leaderboard-item">
+                        <div class="rank">3</div>
+                        <div class="leaderboard-avatar">AR</div>
+                        <div class="leaderboard-info">
+                            <h4>Alex Rivera</h4>
+                            <div class="leaderboard-points">
+                                <i class="fas fa-star"></i>
+                                <span>680 points</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="leaderboard-item">
+                        <div class="rank">4</div>
+                        <div class="leaderboard-avatar">MJ</div>
+                        <div class="leaderboard-info">
+                            <h4>Maya Johnson</h4>
+                            <div class="leaderboard-points">
+                                <i class="fas fa-star"></i>
+                                <span>640 points</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </div>
+    
+    <!-- Footer -->
+    <footer id="footer" style="display: none;">
+        <div class="footer-container">
+            <div class="footer-about">
+                <div class="footer-logo">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>LearnHub</span>
+                </div>
+                <p>LearnHub is a comprehensive learning platform designed to help students master Full Stack Development through interactive courses, practical projects, and a supportive community.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Home</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Courses</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> About Us</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Contact</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> FAQ</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-links">
+                <h3>Courses</h3>
+                <ul>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Frontend Development</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Backend Development</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Database Systems</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> DevOps & Cloud</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Project Management</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-links">
+                <h3>Contact Us</h3>
+                <ul>
+                    <li><a href="#"><i class="fas fa-map-marker-alt"></i> Bengaluru, Karnataka</a></li>
+                    <li><a href="#"><i class="fas fa-phone"></i> +91 9876543210</a></li>
+                    <li><a href="#"><i class="fas fa-envelope"></i> info@learnhub.com</a></li>
+                    <li><a href="#"><i class="fas fa-globe"></i> www.learnhub.com</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            &copy; 2023 LearnHub LMS. All Rights Reserved. Designed for Computer Science & Engineering Diploma Program.
+        </div>
+    </footer>
+
+    <script>
+        // Disable right-click context menu
+        document.addEventListener('contextmenu', function(e) {
+            e.preventDefault();
+        });
+
+        // Disable keyboard shortcuts for viewing source
+        document.addEventListener('keydown', function(e) {
+            // Disable Ctrl+U and Ctrl+Shift+I
+            if (e.ctrlKey && (e.key === 'u' || e.key === 'U' || e.key === 'I')) {
+                e.preventDefault();
+            }
+            // Disable F12
+            if (e.key === 'F12') {
+                e.preventDefault();
+            }
+        });
+
+        // Login functionality
+        const loginModal = document.getElementById('loginModal');
+        const loginBtn = document.getElementById('loginBtn');
+        const demoLoginBtn = document.getElementById('demoLoginBtn');
+        const header = document.getElementById('header');
+        const mainContent = document.getElementById('mainContent');
+        const footer = document.getElementById('footer');
+        const roleOptions = document.querySelectorAll('.role-option');
+        const roleBadge = document.getElementById('roleBadge');
+        const userProfile = document.getElementById('userProfile');
+        const videoModal = document.getElementById('videoModal');
+        const videoFrame = document.getElementById('videoFrame');
+        const closeVideo = document.getElementById('closeVideo');
+        
+        // Show login modal on page load
+        window.addEventListener('load', function() {
+            loginModal.style.display = 'flex';
+        });
+
+        // Role selection
+        let selectedRole = 'student';
+        
+        roleOptions.forEach(option => {
+            option.addEventListener('click', function() {
+                roleOptions.forEach(o => o.classList.remove('selected'));
+                this.classList.add('selected');
+                selectedRole = this.dataset.role;
+            });
+        });
+
+        // Login button click
+        loginBtn.addEventListener('click', function() {
+            const username = document.getElementById('username').value;
+            
+            if (!username) {
+                alert('Please enter a username');
+                return;
+            }
+            
+            login(username, selectedRole);
+        });
+
+        // Demo login button
+        demoLoginBtn.addEventListener('click', function() {
+            const roles = ['student', 'teacher', 'hod', 'admin'];
+            const randomRole = roles[Math.floor(Math.random() * roles.length)];
+            const demoUsers = {
+                student: 'john_smith',
+                teacher: 'sarah_johnson',
+                hod: 'robert_davis',
+                admin: 'admin_user'
+            };
+            
+            document.getElementById('username').value = demoUsers[randomRole];
+            document.getElementById('password').value = 'demo123';
+            
+            // Select the role visually
+            roleOptions.forEach(o => {
+                o.classList.remove('selected');
+                if (o.dataset.role === randomRole) {
+                    o.classList.add('selected');
+                    selectedRole = randomRole;
+                }
+            });
+            
+            login(demoUsers[randomRole], randomRole);
+        });
+
+        // Login function
+        function login(username, role) {
+            loginModal.style.display = 'none';
+            header.style.display = 'block';
+            mainContent.style.display = 'grid';
+            footer.style.display = 'block';
+            
+            // Update user profile
+            const avatar = userProfile.querySelector('.user-avatar');
+            avatar.textContent = username.charAt(0).toUpperCase();
+            
+            // Update role badge
+            roleBadge.textContent = role.charAt(0).toUpperCase() + role.slice(1);
+            roleBadge.className = 'role-badge';
+            
+            switch(role) {
+                case 'student':
+                    roleBadge.classList.add('student-badge');
+                    break;
+                case 'teacher':
+                    roleBadge.classList.add('teacher-badge');
+                    break;
+                case 'hod':
+                    roleBadge.classList.add('hod-badge');
+                    break;
+                case 'admin':
+                    roleBadge.classList.add('admin-badge');
+                    break;
+            }
+            
+            // Display welcome message based on role
+            const welcomeText = document.querySelector('.welcome-text h1');
+            switch(role) {
+                case 'student':
+                    welcomeText.textContent = `Welcome, ${username}! Ready to learn?`;
+                    break;
+                case 'teacher':
+                    welcomeText.textContent = `Welcome, Professor ${username.split('_')[0]}!`;
+                    break;
+                case 'hod':
+                    welcomeText.textContent = `Welcome, HOD ${username.split('_')[0]}!`;
+                    break;
+                case 'admin':
+                    welcomeText.textContent = `Welcome, Admin ${username.split('_')[0]}!`;
+                    break;
+            }
+        }
+
+        // Video playback
+        const playButtons = document.querySelectorAll('.play-btn');
+        playButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const videoUrl = this.dataset.video;
+                videoFrame.src = videoUrl;
+                videoModal.style.display = 'flex';
+            });
+        });
+
+        // Close video
+        closeVideo.addEventListener('click', function() {
+            videoFrame.src = '';
+            videoModal.style.display = 'none';
+        });
+
+        // Close video when clicking outside
+        videoModal.addEventListener('click', function(e) {
+            if (e.target === videoModal) {
+                videoFrame.src = '';
+                videoModal.style.display = 'none';
+            }
+        });
+
+        // Simple animations and interactions
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add hover effect to course cards
+            const courseCards = document.querySelectorAll('.course-card');
+            courseCards.forEach(card => {
+                card.addEventListener('mouseenter', () => {
+                    card.style.transform = 'translateY(-8px)';
+                    card.style.boxShadow = '0 15px 35px rgba(0,0,0,0.15)';
+                });
+                
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = 'translateY(0)';
+                    card.style.boxShadow = '0 8px 24px rgba(0,0,0,0.1)';
+                });
+            });
+            
+            // Notification badge interaction
+            const notification = document.querySelector('.notification');
+            notification.addEventListener('click', () => {
+                alert('You have 3 new notifications!');
+            });
+            
+            // Simulate progress animation
+            const progressBars = document.querySelectorAll('.progress');
+            progressBars.forEach(bar => {
+                const width = bar.style.width;
+                bar.style.width = '0';
+                setTimeout(() => {
+                    bar.style.transition = 'width 1.5s ease-in-out';
+                    bar.style.width = width;
+                }, 300);
+            });
+        });
+    </script>
+</body>
+</html>
